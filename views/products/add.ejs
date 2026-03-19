@@ -1,0 +1,49 @@
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="glass-card p-4">
+            <h4 class="fw-bold mb-3"><i class="fa-solid fa-circle-plus text-primary me-2"></i>Thêm sản phẩm mới</h4>
+            <hr class="mb-4">
+
+            <% if (typeof errors !== 'undefined' && errors.length > 0) { %>
+                <div class="alert alert-danger">
+                    <ul class="mb-0">
+                        <% errors.forEach(error => { %>
+                            <li><%= error.msg %></li>
+                        <% }) %>
+                    </ul>
+                </div>
+            <% } %>
+
+            <form action="/products/add" method="POST" enctype="multipart/form-data">
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label for="name" class="form-label fw-semibold">Tên sản phẩm</label>
+                        <input type="text" class="form-control" id="name" name="name" placeholder="Nhập tên sản phẩm" value="<%= typeof product !== 'undefined' ? product.name : '' %>" required>
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label for="price" class="form-label fw-semibold">Giá (VND)</label>
+                        <input type="number" class="form-control" id="price" name="price" placeholder="Ví dụ: 50000" value="<%= typeof product !== 'undefined' ? product.price : '' %>" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="unit_in_stock" class="form-label fw-semibold">Số lượng trong kho</label>
+                        <input type="number" class="form-control" id="unit_in_stock" name="unit_in_stock" placeholder="Số lượng" value="<%= typeof product !== 'undefined' ? product.unit_in_stock : '' %>" required>
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <label for="image" class="form-label fw-semibold">Hình ảnh sản phẩm</label>
+                    <input type="file" class="form-control" id="image" name="image" accept="image/*" required>
+                    <div class="form-text">Vui lòng chọn file ảnh hợp lệ (JPG, PNG).</div>
+                </div>
+
+                <div class="d-flex gap-2 justify-content-end mt-4">
+                    <a href="/products" class="btn btn-light px-4">Hủy</a>
+                    <button type="submit" class="btn btn-primary-gradient px-4"><i class="fa-solid fa-check me-1"></i> Lưu lại</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

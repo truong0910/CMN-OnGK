@@ -1,0 +1,95 @@
+:root {
+  --primary: #4f46e5;
+  --primary-hover: #4338ca;
+  --secondary: #0ea5e9;
+  --bg-color: #f8fafc;
+  --card-bg: rgba(255, 255, 255, 0.95);
+  --text-dark: #1e293b;
+  --text-muted: #64748b;
+  --success: #10b981;
+  --danger: #ef4444;
+  --warning: #f59e0b;
+}
+
+body {
+  background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  color: var(--text-dark);
+  min-height: 100vh;
+}
+
+.glass-card {
+  background: var(--card-bg);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 16px;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.glass-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+.table-glass {
+  border-collapse: separate;
+  border-spacing: 0 8px;
+}
+
+.table-glass tr {
+  background: white;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+  border-radius: 8px;
+  transition: transform 0.2s ease;
+}
+
+.table-glass tr:hover {
+  transform: scale(1.01);
+  background: #fbfdff;
+}
+
+.table-glass th {
+  background: transparent !important;
+  color: var(--text-muted);
+  font-weight: 600;
+  border: none;
+}
+
+.table-glass td {
+  border: none;
+  vertical-align: middle;
+}
+
+.table-glass td:first-child { border-top-left-radius: 8px; border-bottom-left-radius: 8px; }
+.table-glass td:last-child { border-top-right-radius: 8px; border-bottom-right-radius: 8px; }
+
+.img-thumbnail {
+  border-radius: 8px;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.img-thumbnail:hover {
+  transform: scale(1.1);
+}
+
+.btn-primary-gradient {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+  border: none;
+  color: white;
+  font-weight: 500;
+  transition: filter 0.3s ease, transform 0.2s ease;
+}
+
+.btn-primary-gradient:hover {
+  filter: brightness(1.1);
+  color: white;
+  transform: translateY(-1px);
+}
+
+.navbar-blur {
+  background: rgba(255, 255, 255, 0.8) !important;
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(0,0,0,0.05);
+}

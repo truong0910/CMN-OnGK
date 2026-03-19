@@ -1,0 +1,56 @@
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="glass-card p-4">
+            <h4 class="fw-bold mb-3"><i class="fa-solid fa-pen-to-square text-warning me-2"></i>Cập nhật sản phẩm</h4>
+            <hr class="mb-4">
+
+            <% if (errors && errors.length > 0) { %>
+                <div class="alert alert-danger">
+                    <ul class="mb-0">
+                        <% errors.forEach(error => { %>
+                            <li><%= error.msg %></li>
+                        <% }) %>
+                    </ul>
+                </div>
+            <% } %>
+
+            <form action="/products/<%= product.id %>/edit" method="POST" enctype="multipart/form-data">
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label for="name" class="form-label fw-semibold">Tên sản phẩm</label>
+                        <input type="text" class="form-control" id="name" name="name" value="<%= product.name %>" required>
+                    </div>
+                    <div class="col-md-6 d-flex align-items-center justify-content-end">
+                        <% if(product.url_image) { %>
+                            <div class="text-center">
+                                <p class="text-muted small m-0 mb-1">Ảnh hiện tại:</p>
+                                <img src="<%= product.url_image %>" alt="<%= product.name %>" class="img-thumbnail" width="60" style="max-height:60px;">
+                            </div>
+                        <% } %>
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label for="price" class="form-label fw-semibold">Giá (VND)</label>
+                        <input type="number" class="form-control" id="price" name="price" value="<%= product.price %>" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="unit_in_stock" class="form-label fw-semibold">Số lượng trong kho</label>
+                        <input type="number" class="form-control" id="unit_in_stock" name="unit_in_stock" value="<%= product.unit_in_stock %>" required>
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <label for="image" class="form-label fw-semibold">Thay đổi hình ảnh (Để trống nếu giữ nguyên)</label>
+                    <input type="file" class="form-control" id="image" name="image" accept="image/*">
+                </div>
+
+                <div class="d-flex gap-2 justify-content-end mt-4">
+                    <a href="/products" class="btn btn-light px-4">Hủy</a>
+                    <button type="submit" class="btn btn-primary-gradient px-4"><i class="fa-solid fa-check me-1"></i> Cập nhật</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
